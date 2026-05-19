@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f4" />
+  <title>Skincare · Stefania</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --card: #ffffff;
+      --ink: #1c1410;
+      --muted: #9e8c80;
+      --accent: #c4855a;
+      --accent-deep: #9a5e38;
+      --gold: #d4a96a;
+      --soft: #f3ede7;
+      --soft2: #ede5dc;
+      --warn-bg: #fffbec;
+      --warn-ink: #7a5a1a;
+      --good-bg: #f0f6ee;
+      --good-ink: #2e5a38;
+      --danger-bg: #fdf0ec;
+      --danger-ink: #7a2820;
+      --shadow-sm: 0 2px 12px rgba(100,60,30,.06);
+      --shadow-md: 0 8px 32px rgba(100,60,30,.09);
+      --radius: 24px;
+      --radius-sm: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Jost", sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      padding: env(safe-area-inset-top) 16px calc(36px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      margin: 0 -16px 0;
+      background: linear-gradient(160deg, #faf7f4 0%, #f5ede3 40%, #ede3d8 70%, #f7f0e8 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(196,133,90,.15);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px 16px 14px;
+    }
+
+    .header-monogram {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c4855a, #d4a96a);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-style: italic;
+      color: white;
+      letter-spacing: .5px;
+      box-shadow: 0 4px 14px rgba(196,133,90,.3);
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      margin: 0 0 4px;
+      letter-spacing: .3px;
+      cursor: pointer;
+      color: #1c1410;
+    }
+
+    .header-tagline {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--accent-deep);
+      letter-spacing: 2.5px;
+      margin: 0 0 14px;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+
+    .header-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(196,133,90,.3) 30%, rgba(196,133,90,.3) 70%, transparent);
+      margin-bottom: 12px;
+    }
+
+    /* ── Tabs ── */
+    .tabs {
+      display: flex; gap: 5px; width: 100%; padding: 2px 0;
+    }
+    .tab {
+      border: 0; border-radius: 999px;
+      flex: 1; aspect-ratio: 1; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--soft);
+      color: var(--muted);
+      font-family: "Jost", sans-serif;
+      font-weight: 600; font-size: 13px;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .15s, box-shadow .2s;
+    }
+    .tab:active { transform: scale(.95); }
+    .tab.active {
+      background: linear-gradient(135deg, #c4855a 0%, #d4a96a 100%);
+      color: white;
+      box-shadow: 0 4px 14px rgba(196,133,90,.38);
+    }
+    .tab.today-dot { position: relative; }
+    .tab.today-dot::after {
+      content: "";
+      position: absolute; top: 5px; right: 7px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .tab.today-dot.active::after { background: rgba(255,255,255,.65); }
+
+    /* ── Nav links ── */
+    .nav-links { display: flex; gap: 8px; width: 100%; margin-top: 10px; }
+    .nav-link {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex: 1;
+      border: 1.5px dashed rgba(196,133,90,.3);
+      border-radius: 999px; padding: 9px 10px;
+      background: transparent; cursor: pointer;
+      font-family: "Jost", sans-serif; font-size: 12px; font-weight: 600;
+      color: var(--accent-deep); letter-spacing: .1px;
+      transition: background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: rgba(196,133,90,.06); border-color: var(--accent); }
+    .nav-link.active {
+      background: linear-gradient(135deg,#f5ede3,#ede3d8);
+      border-style: solid; border-color: rgba(196,133,90,.3);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+      margin: 20px 0;
+      border: 1px solid rgba(196,133,90,.07);
+    }
+
+    /* ── Day header ── */
+    .day-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 12px; margin-bottom: 6px;
+    }
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px; font-weight: 400;
+      margin: 0; letter-spacing: -.1px;
+    }
+    .tag {
+      background: linear-gradient(135deg, #f5ede3, #ede3d8);
+      color: var(--accent-deep);
+      border-radius: 999px; padding: 6px 14px;
+      font-size: 10px; font-weight: 600;
+      white-space: nowrap; letter-spacing: .6px;
+      text-transform: uppercase; flex-shrink: 0;
+      margin-top: 5px;
+      border: 1px solid rgba(196,133,90,.15);
+    }
+
+    /* ── Progress ── */
+    .progress-wrap { margin: 14px 0 4px; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--muted); margin-bottom: 6px;
+    }
+    .progress-bar-bg {
+      height: 3px; border-radius: 999px;
+      background: var(--soft); overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #c4855a, #d4a96a);
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── Section headers ── */
+    .section-head {
+      display: flex; align-items: center; gap: 10px;
+      margin: 22px 0 10px;
+    }
+    .section-head h3 {
+      font-family: "Jost", sans-serif;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--accent-deep); margin: 0; opacity: .8;
+    }
+    .section-head::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, rgba(196,133,90,.2), transparent);
+    }
+    .section-icon {
+      width: 26px; height: 26px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+    .section-icon.am { background: #fff8f0; }
+    .section-icon.pm { background: #f0eef8; }
+
+    /* ── Steps ── */
+    .step {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(196,133,90,.07);
+      transition: opacity .25s;
+    }
+    .step:last-child { border-bottom: 0; }
+    .step.done { opacity: .4; }
+    .step.done .step-text { text-decoration: line-through; text-decoration-color: var(--accent); }
+
+    .cb-wrap {
+      flex: 0 0 auto; width: 22px; height: 22px;
+      margin-top: 2px; position: relative; cursor: pointer;
+    }
+    .cb-wrap input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .cb-box {
+      display: block; width: 22px; height: 22px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(196,133,90,.3);
+      background: white;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+      position: relative;
+    }
+    .cb-box svg {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0);
+      transition: transform .2s cubic-bezier(.34,1.56,.64,1);
+      width: 12px; height: 12px;
+    }
+    .cb-wrap input:checked ~ .cb-box {
+      background: linear-gradient(135deg, #c4855a, #d4a96a);
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(196,133,90,.35);
+    }
+    .cb-wrap input:checked ~ .cb-box svg {
+      transform: translate(-50%,-50%) scale(1);
+    }
+    .step-text { font-size: 15px; line-height: 1.45; padding-top: 2px; }
+
+    /* ── Actions ── */
+    .device-shortcut {
+      text-align: center; font-size: 11px; font-weight: 600;
+      color: var(--accent-deep); letter-spacing: .5px; opacity: .6;
+      cursor: pointer; padding: 10px 0 4px;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .btn {
+      flex: 1; border: 0; padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-family: "Jost", sans-serif;
+      font-weight: 600; font-size: 13px; letter-spacing: .3px;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, opacity .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #c4855a 0%, #b5723e 60%, #d4a96a 100%);
+      color: white;
+      box-shadow: 0 6px 20px rgba(196,133,90,.32);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 24px rgba(196,133,90,.44); }
+    .btn-secondary { background: var(--soft); color: var(--accent-deep); }
+
+    /* ── Rules ── */
+    .rules-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px; font-weight: 400;
+      margin: 0 0 18px;
+    }
+    .note {
+      border-radius: var(--radius-sm); padding: 13px 16px;
+      margin: 10px 0; font-size: 14px; line-height: 1.5;
+      border-left: 3px solid transparent;
+    }
+    .note-good { background: var(--good-bg); color: var(--good-ink); border-left-color: #72b88a; }
+    .note-warn { background: var(--warn-bg); color: var(--warn-ink); border-left-color: #e8c060; }
+    .note-danger { background: var(--danger-bg); color: var(--danger-ink); border-left-color: #d07060; }
+
+    /* ── Accordion ── */
+    details {
+      border-radius: var(--radius-sm); margin: 10px 0;
+      border: 1px solid rgba(196,133,90,.12);
+      overflow: hidden; background: var(--bg);
+    }
+    summary {
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      list-style: none; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--ink); user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: ""; width: 18px; height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c4855a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;
+      transition: transform .25s; flex-shrink: 0;
+    }
+    details[open] summary::after { transform: rotate(180deg); }
+    details[open] summary { border-bottom: 1px solid rgba(196,133,90,.1); }
+    .details-body { padding: 12px 16px 16px; }
+    ul { margin: 0; padding: 0 0 0 18px; }
+    li { margin: 7px 0; font-size: 14px; color: var(--ink); line-height: 1.5; }
+
+    /* ── Device cards ── */
+    .device-cards { display: flex; flex-direction: column; gap: 12px; margin: 14px 0 10px; }
+    .device-card {
+      background: white; border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm); padding: 14px 16px;
+      border: 1px solid rgba(196,133,90,.09);
+    }
+    .device-card-header {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .device-card-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px; font-weight: 400; color: var(--ink); margin: 0; line-height: 1.3;
+    }
+    .device-pills { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .pill { border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+    .pill-type { background: var(--soft); color: var(--accent-deep); }
+    .pill-attivo { background: #eef5ee; color: #2e5a38; }
+    .pill-pausa { background: #f5e8c0; color: #5a3c00; }
+    .device-card-row { font-size: 13px; color: var(--muted); margin: 4px 0; line-height: 1.4; }
+    .device-card-row b { color: var(--ink); font-weight: 500; }
+    .device-card-role { font-size: 12px; font-style: italic; color: var(--accent-deep); margin-top: 8px; opacity: .85; }
+
+    .device-week-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 13px; }
+    .device-week-table tr { border-bottom: 1px solid rgba(196,133,90,.08); }
+    .device-week-table tr:last-child { border-bottom: none; }
+    .device-week-table td { padding: 7px 4px; vertical-align: top; line-height: 1.4; }
+    .device-week-table td:first-child { font-weight: 600; color: var(--accent-deep); width: 90px; }
+
+    /* ── Prodotti ── */
+    .products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .btn-icon {
+      border: 0; background: var(--soft); color: var(--muted);
+      width: 34px; height: 34px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s, color .2s;
+    }
+    .btn-icon:hover { background: var(--soft2); color: var(--accent-deep); }
+    .products-loading { color: var(--muted); font-size: 14px; text-align: center; padding: 20px 0; }
+    .cat-head { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-deep); opacity: .7; margin: 20px 0 8px; }
+    .cat-head:first-child { margin-top: 0; }
+    .product-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(196,133,90,.07); }
+    .product-row:last-child { border-bottom: 0; }
+    .product-info { flex: 1; min-width: 0; }
+    .product-name { font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .product-brand { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .attivo-badge { color: var(--accent-deep); font-weight: 600; }
+    .product-row.esaurito .product-name { color: var(--muted); text-decoration: line-through; }
+    .qty-badge {
+      flex-shrink: 0; min-width: 28px; height: 28px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      background: var(--soft); color: var(--accent-deep);
+      transition: background .2s, color .2s;
+    }
+    .qty-badge.zero { background: #ffe5e0; color: #8a2010; }
+    .btn-finito {
+      flex-shrink: 0; border: 0; background: var(--soft2); color: var(--accent-deep);
+      font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: background .2s, opacity .2s; white-space: nowrap;
+    }
+    .btn-finito:active { opacity: .7; }
+    .btn-finito:disabled { opacity: .35; cursor: default; }
+    .btn-bell {
+      flex-shrink: 0; border: 0; background: transparent;
+      font-size: 15px; padding: 2px 4px; cursor: pointer;
+      opacity: .2; transition: opacity .2s, transform .15s; border-radius: 6px;
+    }
+    .btn-bell.active { opacity: 1; }
+    .btn-bell:active { transform: scale(.85); }
+    .btn-in-routine {
+      flex-shrink: 0; border: 0; background: #f0eaff; color: #5a3a8a;
+      font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: background .2s, opacity .2s; white-space: nowrap;
+    }
+    .btn-comprato {
+      flex-shrink: 0; border: 0; background: #eef5ee; color: #2e5a38;
+      font-family: "Jost", sans-serif; font-size: 11px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: background .2s, opacity .2s; white-space: nowrap;
+    }
+    .da-comprare-empty { color: var(--muted); font-size: 14px; text-align: center; padding: 28px 0; }
+    .memo-input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .memo-input-row input {
+      flex: 1; border: 1.5px solid rgba(196,133,90,.2); border-radius: 10px;
+      padding: 9px 13px; font-size: 14px; font-family: "Jost", sans-serif;
+      background: var(--bg); outline: none; color: var(--ink);
+    }
+    .memo-input-row input:focus { border-color: var(--accent); }
+    .memo-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(196,133,90,.07); gap: 10px; }
+    .memo-row:last-child { border-bottom: none; }
+    .memo-text { font-size: 14px; flex: 1; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(28,20,16,.4);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: env(safe-area-inset-bottom);
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--card); border-radius: 24px 24px 0 0;
+      padding: 32px 24px calc(28px + env(safe-area-inset-bottom));
+      width: 100%; max-width: 480px; text-align: center;
+      transform: translateY(40px);
+      transition: transform .35s cubic-bezier(.34,1.2,.64,1);
+    }
+    .modal-overlay.show .modal { transform: translateY(0); }
+    .modal-icon { font-size: 34px; margin-bottom: 12px; }
+    .modal-label { font-size: 12px; color: var(--muted); margin: 0 0 6px; letter-spacing: .7px; text-transform: uppercase; font-weight: 600; }
+    .modal-product { font-family: "Cormorant Garamond", serif; font-size: 26px; margin: 0 0 4px; }
+    .modal-zero { font-family: "Jost", sans-serif; font-weight: 700; font-size: 28px; color: #b03020; }
+    .modal-brand { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .modal-btn { width: 100%; }
+    .modal-form { padding-top: 28px; }
+    .form-row { margin-bottom: 14px; }
+    .form-row-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(196,133,90,.1); margin-bottom: 0; }
+    .form-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; color: var(--accent-deep); margin-bottom: 7px; opacity: .8; }
+    .form-hint { font-size: 12px; color: var(--muted); display: block; }
+    .form-input { width: 100%; padding: 11px 14px; border: 1.5px solid rgba(196,133,90,.2); border-radius: 12px; background: var(--bg); font-family: "Jost", sans-serif; font-size: 15px; color: var(--ink); outline: none; transition: border-color .2s; }
+    .form-input:focus { border-color: var(--accent); }
+    .form-input-sm { width: 80px; }
+    select.form-input { appearance: none; -webkit-appearance: none; cursor: pointer; }
+    .toggle-wrap { flex-shrink: 0; cursor: pointer; }
+    .toggle-wrap input { display: none; }
+    .toggle-track { display: block; width: 44px; height: 25px; border-radius: 999px; background: #ddd0c8; position: relative; transition: background .25s; }
+    .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.15); transition: transform .25s cubic-bezier(.34,1.3,.64,1); }
+    .toggle-wrap input:checked ~ .toggle-track { background: var(--accent); }
+    .toggle-wrap input:checked ~ .toggle-track .toggle-thumb { transform: translateX(19px); }
+
+    /* ── Reset ── */
+    .btn-reset-armadietto {
+      display: block; width: 100%; margin-top: 12px;
+      border: 1.5px dashed rgba(160,90,50,.22); border-radius: 999px;
+      padding: 10px 16px; background: transparent; cursor: pointer;
+      font-family: "Jost", sans-serif; font-size: 12px; font-weight: 600;
+      color: var(--muted); transition: all .2s;
+    }
+    .btn-reset-armadietto.confirm { border-color: #c03020; color: #c03020; background: #fdf0ec; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: calc(32px + env(safe-area-inset-bottom));
+      left: 50%; transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, #b5723e, #c4855a, #d4a96a);
+      color: white;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px; font-style: italic;
+      padding: 13px 28px; border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(160,90,40,.35);
+      cursor: pointer; opacity: 0; pointer-events: none;
+      transition: opacity .4s, transform .4s cubic-bezier(.34,1.3,.64,1);
+      white-space: nowrap; z-index: 100;
+    }
+    .toast.show { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+
+    /* ── Confetti ── */
+    .confetto {
+      position: fixed; pointer-events: none; z-index: 99;
+      animation: confettoFall linear forwards;
+    }
+    @keyframes confettoFall {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateY(120vh) rotate(720deg) scale(.4); opacity: 0; }
+    }
+
+    .footer { color: var(--muted); text-align: center; font-size: 12px; margin-top: 24px; font-weight: 300; }
+
+    @media (min-width: 700px) {
+      body { max-width: 700px; margin: auto; }
+      header { margin-left: calc((700px - 100vw) / 2 - 16px); margin-right: calc((700px - 100vw) / 2 - 16px); }
+      .tabs { justify-content: center; gap: 8px; }
+      .tab { flex: 0 0 50px; max-width: 50px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-monogram">S</div>
+      <h1 id="homeBtn">Skincare Ritual</h1>
+      <p class="header-tagline">· Stefania · weekly routine ·</p>
+      <div class="header-rule"></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="nav-links">
+        <button class="nav-link" id="homeCta" style="display:none">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M1 6.5L7 1.5L13 6.5" stroke="#c4855a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.5 5.5V12H5.5V9H8.5V12H11.5V5.5" stroke="#9a5e38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="nav-link" id="armadiettoCta">🗄️ Armadietto</button>
+        <button class="nav-link" id="daComprareCta">💸 Da comprare</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="viewRoutine">
+      <section class="card" id="dayCard">
+        <div class="day-header">
+          <h2 id="dayName"></h2>
+          <span class="tag" id="dayTag"></span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progressText">0 completati</span>
+            <span id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="routine"></div>
+        <div class="device-shortcut" onclick="document.getElementById('deviceSection').scrollIntoView({behavior:'smooth',block:'start'})">↓ Device</div>
+        <div class="actions">
+          <button class="btn btn-secondary" id="resetDay">Reset giorno</button>
+          <button class="btn btn-primary" id="todayBtn">Vai a oggi</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="rules-title">Regole salva-pelle</h2>
+
+        <div class="note note-good"><b>Vitamina C al mattino:</b> il Medik8 Super C Ferulic va applicato su pelle pulita e asciutta, primo step dopo il detergente. Lascia asciugare 1–2 minuti.</div>
+        <div class="note note-good"><b>P-Tiox mattino e sera:</b> peptidico leggero, usalo due volte al giorno prima dell'idratante. Compatibile con tutti gli altri attivi.</div>
+        <div class="note note-good"><b>Crystal Retinal 6 ogni sera:</b> lo tolleri bene quindi tutte le sere. Sempre su pelle asciutta, applica evitando il contorno occhi diretto — per quello usi il Retinol Eye TR.</div>
+        <div class="note note-danger"><b>Vitamina C + Retinal mai insieme:</b> vitamina C solo mattino, retinal solo sera. Non sovrapporre mai nella stessa sessione.</div>
+        <div class="note note-good"><b>SPF 50 ogni mattino senza eccezioni:</b> il retinal quotidiano rende la pelle fotosensibile. Lo SPF non è opzionale, mai.</div>
+        <div class="note note-warn"><b>Contorno occhi:</b> mattino caffeina (The Inkey List) per occhiaie bluastre. Sera: Medik8 Retinol Eye TR solo su osso orbitale, mai palpebra mobile.</div>
+        <div class="note note-warn"><b>Microcorrente GESKE:</b> inizia 1–2 volte a settimana (mer + ven). Ordine fisso: detersione → gel → device → risciacquo → skincare con retinal.</div>
+
+        <details>
+          <summary>Formula dei layer — mattino</summary>
+          <div class="details-body">
+            <ul>
+              <li>Detergente delicato</li>
+              <li>Medik8 Super C Ferulic (vitamina C) — pelle asciutta</li>
+              <li>P-Tiox SkinCeuticals — aspetta 30 sec</li>
+              <li>The Ordinary Hyaluronic Acid 2% + B5</li>
+              <li>Neutrogena Hydro Boost SPF 50 — ultimo step</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Formula dei layer — sera</summary>
+          <div class="details-body">
+            <ul>
+              <li>Detergente accurato (doppia detersione se usi SPF fisico)</li>
+              <li>P-Tiox SkinCeuticals</li>
+              <li>Medik8 Crystal Retinal 6 — solo le sere previste, pelle asciutta</li>
+              <li>Attendi 10–15 min: poi idratante se necessario (crema ricca nelle sere di retinal)</li>
+              <li>Sera senza retinal: aggiungi siero idratante + crema liberamente</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>Crystal Retinal 6 — come usarlo</summary>
+          <div class="details-body">
+            <ul>
+              <li>Inizia 2 sere a settimana (es. lunedì e giovedì).</li>
+              <li>Applica su pelle asciutta dopo il detergente, prima di tutto il resto.</li>
+              <li>Usa un pisello per tutto il viso. Evita contorno occhi e narici nelle prime settimane.</li>
+              <li>Se la pelle si irrita (rossore, desquamazione): fai una pausa di 3–5 giorni, poi riprendi 1 sera a settimana.</li>
+              <li>Dopo 4–6 settimane senza irritazioni, puoi passare a 3 sere a settimana.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" id="deviceSection">
+        <h2 class="rules-title">Device</h2>
+        <div class="device-cards" id="deviceCards"></div>
+
+        <details>
+          <summary>Quando introdurre la microcorrente</summary>
+          <div class="details-body">
+            <table class="device-week-table">
+              <tr><td>Lunedì</td><td>retinal · no device</td></tr>
+              <tr><td>Martedì</td><td>— (opzionale: microcorrente se pelle ok)</td></tr>
+              <tr><td>Mercoledì</td><td>—</td></tr>
+              <tr><td>Giovedì</td><td>retinal · no device</td></tr>
+              <tr><td>Venerdì</td><td>microcorrente (quando sei pronta)</td></tr>
+              <tr><td>Sabato</td><td>recovery · no device</td></tr>
+              <tr><td>Domenica</td><td>—</td></tr>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Regole microcorrente GESKE</summary>
+          <div class="details-body">
+            <ul>
+              <li>Ordine fisso: detersione → gel conduttore → device → risciacquo → skincare.</li>
+              <li>Non usare sopra retinal, vitamina C o altri attivi già applicati.</li>
+              <li>Contorno occhi: solo osso orbitale, mai palpebra mobile né rima ciliare.</li>
+              <li>Non usare su zone irritate o con brufoli attivi.</li>
+              <li>Se il gel si asciuga, riapplicalo. Mai device a secco.</li>
+              <li>Non stessa sera del Crystal Retinal.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <p class="footer">Il tuo rituale personale ✦ Modifica il file su GitHub per aggiornare</p>
+    </div>
+
+    <!-- ── Armadietto ── -->
+    <div id="viewArmadietto" style="display:none">
+      <section class="card">
+        <div class="products-header">
+          <h2 class="rules-title" style="margin:0">I miei prodotti</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn-icon" id="addProductBtn" title="Aggiungi">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="btn-icon" id="refreshProducts" title="Aggiorna">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="productsList"><p class="products-loading">Caricamento prodotti…</p></div>
+      </section>
+      <button class="btn-reset-armadietto" id="resetArmadietto">Reset armadietto ai dati originali</button>
+      <p class="footer" style="margin-top:16px">Modifica index.html su GitHub → Commit → refresh</p>
+    </div>
+
+    <!-- ── Da comprare ── -->
+    <div id="viewDaComprare" style="display:none">
+      <section class="card">
+        <div class="products-header">
+          <h2 class="rules-title" style="margin:0">Da comprare 💸</h2>
+          <button class="btn-icon" id="refreshDaComprare" title="Aggiorna">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+        </div>
+        <div class="memo-input-row">
+          <input type="text" id="memoInput" placeholder="es. idratante senza profumo…" maxlength="80" autocomplete="off">
+          <button class="btn btn-primary" id="memoAdd">Aggiungi</button>
+        </div>
+        <div id="memoList"></div>
+        <div id="daComprareList"><p class="products-loading">Caricamento…</p></div>
+      </section>
+      <p class="footer" style="margin-top:16px">Modifica index.html su GitHub → Commit → refresh</p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" onclick="dismissToast()">Ritual complete ✦</div>
+
+  <!-- Modal finito -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">🛒</div>
+      <p class="modal-product"><span class="modal-zero">0</span> <span id="modalProduct"></span></p>
+      <p class="modal-brand" id="modalSubline"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary modal-btn" id="modalRepurchase">Segna da ricomprare</button>
+        <button class="btn btn-secondary modal-btn" id="modalClose">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal aggiungi -->
+  <div class="modal-overlay" id="addModalOverlay">
+    <div class="modal modal-form">
+      <p class="modal-label" style="text-align:left;margin-bottom:18px">Aggiungi prodotto</p>
+      <form id="addProductForm" autocomplete="off">
+        <div class="form-row">
+          <label class="form-label">Brand *</label>
+          <input class="form-input" id="fBrand" type="text" placeholder="es. The Ordinary" required />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Nome prodotto *</label>
+          <input class="form-input" id="fName" type="text" placeholder="es. Niacinamide 10% + Zinc 1%" required />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Categoria *</label>
+          <select class="form-input" id="fCategory" required>
+            <option value="">Seleziona…</option>
+            <option value="solare">Solare / SPF</option>
+            <option value="toner">Toner</option>
+            <option value="essence">Essence</option>
+            <option value="siero">Siero</option>
+            <option value="contorno_occhi">Contorno occhi</option>
+            <option value="crema">Crema</option>
+            <option value="maschera">Maschera</option>
+            <option value="esfoliante">Esfoliante</option>
+            <option value="trattamento">Trattamento spot</option>
+            <option value="device">Device / Consumabili</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Quantità</label>
+          <input class="form-input form-input-sm" id="fQuantity" type="number" value="1" min="0" max="99" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Note</label>
+          <input class="form-input" id="fNotes" type="text" placeholder="es. solo mattino · fronte" />
+        </div>
+        <div class="form-row">
+          <label class="form-label">Principio attivo</label>
+          <input class="form-input" id="fAttivo2" type="text" placeholder="es. retinoide, vitamina c, peptide" />
+        </div>
+        <div class="form-row form-row-toggle">
+          <div>
+            <span class="form-label" style="margin-bottom:2px">In routine</span>
+            <span class="form-hint">Prodotto attualmente in uso</span>
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="fAttivo" checked />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+        <div class="modal-actions" style="margin-top:22px">
+          <button type="submit" class="btn btn-primary modal-btn" id="addSubmitBtn">Aggiungi</button>
+          <button type="button" class="btn btn-secondary modal-btn" id="addModalClose">Annulla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
+// ── ROUTINE DATA ──
+const data = [
+  {
+    day:"Lunedì", tag:"Retinal · no device",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic — pelle asciutta",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50 — ultimo step"
+    ],
+    pm:[
+      "Detergente viso",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6 — quantità pisello, evita contorno occhi",
+      "Dopo 10–15 min: gel-crema leggero (es. Neutrogena Hydro Boost gel)",
+      "Medik8 Retinol Eye TR — solo osso orbitale, mai palpebra",
+      "Niente device questa sera"
+    ]
+  },
+  {
+    day:"Martedì", tag:"Retinal · routine completa",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi"
+    ]
+  },
+  {
+    day:"Mercoledì", tag:"Retinal · microcorrente (quando pronta)",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "Quando pronta: gel conduttore + GESKE 6-in-1 microcorrente",
+      "Risciacquo gel",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi"
+    ]
+  },
+  {
+    day:"Giovedì", tag:"Retinal · no device",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi",
+      "Niente device questa sera"
+    ]
+  },
+  {
+    day:"Venerdì", tag:"Retinal · microcorrente (quando pronta)",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "Quando pronta: gel conduttore + GESKE 6-in-1 microcorrente",
+      "Risciacquo gel",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi"
+    ]
+  },
+  {
+    day:"Sabato", tag:"Retinal · recovery",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi",
+      "Opzionale: sheet mask idratante prima del retinal"
+    ]
+  },
+  {
+    day:"Domenica", tag:"Retinal · coccola",
+    am:[
+      "Detergente viso",
+      "Medik8 Super C Ferulic",
+      "P-Tiox SkinCeuticals",
+      "The Ordinary Hyaluronic Acid 2% + B5",
+      "The Inkey List Caffeine Eye Serum — contorno occhi",
+      "Neutrogena SPF 50"
+    ],
+    pm:[
+      "Detergente viso",
+      "Opzionale: microcorrente SOLO se pelle tranquilla (gel → device → risciacquo)",
+      "P-Tiox SkinCeuticals",
+      "Pelle asciutta: Medik8 Crystal Retinal 6",
+      "Dopo 10–15 min: gel-crema leggero",
+      "Medik8 Retinol Eye TR — contorno occhi"
+    ]
+  }
+];
+
+const TODAY = (new Date().getDay() + 6) % 7;
+let current = TODAY;
+
+const tabsEl    = document.getElementById("tabs");
+const routineEl = document.getElementById("routine");
+const dayName   = document.getElementById("dayName");
+const dayTag    = document.getElementById("dayTag");
+const progFill  = document.getElementById("progressFill");
+const progText  = document.getElementById("progressText");
+const progPct   = document.getElementById("progressPct");
+
+function key(i, section, idx) { return `stefania-skin-v1-${i}-${section}-${idx}`; }
+
+function updateProgress() {
+  const d = data[current];
+  const total = d.am.length + d.pm.length;
+  let done = 0;
+  ["am","pm"].forEach(s => {
+    data[current][s].forEach((_,idx) => {
+      if (localStorage.getItem(key(current, s, idx)) === "1") done++;
+    });
+  });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  progFill.style.width = pct + "%";
+  progText.textContent = done + " di " + total + " completati";
+  progPct.textContent  = pct + "%";
+  if (pct === 100) celebrate();
+}
+
+const DEVICES = [
+  {
+    id: "geske-6in1",
+    shortName: "GESKE 6 in 1",
+    type: "microcorrente",
+    role: "Lifting + tonificazione viso — da introdurre con gradualità",
+    scheduled: "Venerdì sera (poi espandere se pelle ok)",
+    areas: ["ovale", "guance", "zigomi", "mandibola", "fronte"],
+    avoid: ["retinal stessa sera", "vitamina C già applicata", "palpebra mobile", "brufoli attivi"],
+    status: "da iniziare"
+  },
+  {
+    id: "gel-eco",
+    shortName: "Gel conduttore",
+    type: "consumabile",
+    role: "Mai device a secco — tienilo sempre vicino al GESKE",
+    scheduled: "Ogni uso microcorrente",
+    areas: ["viso"],
+    avoid: ["leave-on", "device a secco"],
+    status: "pronto"
+  }
+];
+
+const CONFETTI_COLORS = ["#c4855a","#d4a96a","#e8c898","#f5ede3","#9a5e38","#ede3d8"];
+let celebratedDay = -1;
+
+function dismissToast() {
+  document.getElementById("toast").classList.remove("show");
+  ["am","pm"].forEach(s => {
+    data[current][s].forEach((_, idx) => localStorage.removeItem(key(current, s, idx)));
+  });
+  celebratedDay = -1;
+  render();
+}
+
+function celebrate() {
+  if (celebratedDay === current) return;
+  celebratedDay = current;
+  const toast = document.getElementById("toast");
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2800);
+  for (let i = 0; i < 36; i++) {
+    const el = document.createElement("div");
+    el.className = "confetto";
+    const size = 5 + Math.random() * 6;
+    const isRect = Math.random() > .55;
+    el.style.cssText = `
+      left: ${10 + Math.random() * 80}vw; top: -10px;
+      width: ${size}px; height: ${isRect ? size * 2.2 : size}px;
+      border-radius: ${isRect ? "2px" : "50%"};
+      background: ${CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]};
+      opacity: ${0.7 + Math.random() * .3};
+      animation-duration: ${1.6 + Math.random() * 1.8}s;
+      animation-delay: ${Math.random() * .6}s;
+    `;
+    document.body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+}
+
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  data.forEach((d, i) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (i === current ? " active" : "") + (i === TODAY ? " today-dot" : "");
+    b.textContent = d.day[0];
+    b.onclick = () => { current = i; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function render() {
+  renderTabs();
+  const d = data[current];
+  dayName.textContent = d.day;
+  dayTag.textContent  = d.tag;
+  routineEl.innerHTML = "";
+  addSection("Mattino", d.am, "am", "☀️", "am");
+  addSection("Sera",    d.pm, "pm", "🌙", "pm");
+  updateProgress();
+}
+
+function addSection(title, steps, section, icon, cls) {
+  const head = document.createElement("div");
+  head.className = "section-head";
+  head.innerHTML = `<div class="section-icon ${cls}">${icon}</div><h3>${title}</h3>`;
+  routineEl.appendChild(head);
+  steps.forEach((text, idx) => {
+    const row = document.createElement("div");
+    row.className = "step" + (localStorage.getItem(key(current, section, idx)) === "1" ? " done" : "");
+    const wrap = document.createElement("label");
+    wrap.className = "cb-wrap";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = localStorage.getItem(key(current, section, idx)) === "1";
+    cb.onchange = () => {
+      localStorage.setItem(key(current, section, idx), cb.checked ? "1" : "0");
+      row.classList.toggle("done", cb.checked);
+      updateProgress();
+    };
+    const box = document.createElement("span");
+    box.className = "cb-box";
+    box.innerHTML = `<svg viewBox="0 0 13 10" fill="none"><polyline points="1.5,5 5,8.5 11.5,1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    wrap.appendChild(cb);
+    wrap.appendChild(box);
+    const label = document.createElement("span");
+    label.className = "step-text";
+    label.textContent = text;
+    row.appendChild(wrap);
+    row.appendChild(label);
+    routineEl.appendChild(row);
+  });
+}
+
+document.getElementById("resetDay").onclick = () => {
+  ["am","pm"].forEach(s => data[current][s].forEach((_,idx) => localStorage.removeItem(key(current, s, idx))));
+  celebratedDay = -1;
+  render();
+};
+document.getElementById("todayBtn").onclick = () => { current = TODAY; render(); };
+render();
+
+// ── Navigazione ──
+const viewRoutine    = document.getElementById('viewRoutine');
+const viewArmadietto = document.getElementById('viewArmadietto');
+const viewDaComprare = document.getElementById('viewDaComprare');
+const homeCta        = document.getElementById('homeCta');
+const armadiettoCta  = document.getElementById('armadiettoCta');
+const daComprareCta  = document.getElementById('daComprareCta');
+let currentView = 'routine';
+
+document.getElementById('homeBtn').onclick = () => goHome();
+function goHome() {
+  current = TODAY; render();
+  setView('routine');
+}
+function setView(view) {
+  currentView = view;
+  viewRoutine.style.display    = view === 'routine'    ? '' : 'none';
+  viewArmadietto.style.display = view === 'armadietto' ? '' : 'none';
+  viewDaComprare.style.display = view === 'daComprare' ? '' : 'none';
+  homeCta.style.display = view !== 'routine' ? '' : 'none';
+  armadiettoCta.classList.toggle('active', view === 'armadietto');
+  daComprareCta.classList.toggle('active', view === 'daComprare');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+homeCta.onclick = () => goHome();
+armadiettoCta.onclick = () => { setView('armadietto'); if (products.length === 0) loadProducts(); };
+daComprareCta.onclick = () => { setView('daComprare'); loadDaComprare(); };
+
+// ── Supabase ──
+// ⚠️ SOSTITUISCI CON LE TUE CREDENZIALI SUPABASE
+const SUPABASE_URL = 'https://lrvesbckpygwqzqawwcj.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxydmVzYmNrcHlnd3F6cWF3d2NqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxNzY4MzIsImV4cCI6MjA5NDc1MjgzMn0.JeXUS0yEkXTDgCZTfJRIUf3iv8Fzkmwu8z3q4fQbCMk';
+
+const { createClient } = supabase;
+const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const CAT_LABELS = {
+  siero:'Siero', crema:'Crema', toner:'Toner', essence:'Essence',
+  solare:'Solare / SPF', contorno_occhi:'Contorno occhi',
+  maschera:'Maschera', esfoliante:'Esfoliante', trattamento:'Trattamento',
+  device:'Device / Consumabili'
+};
+const CAT_LABELS_PLURAL = {
+  siero:'Sieri', crema:'Creme', toner:'Toner', essence:'Essence',
+  solare:'Solari / SPF', contorno_occhi:'Contorni occhi',
+  maschera:'Maschere', esfoliante:'Esfolianti', trattamento:'Trattamenti',
+  device:'Device / Consumabili'
+};
+const CAT_ORDER = ['solare','toner','essence','siero','contorno_occhi','crema','maschera','esfoliante','trattamento','device'];
+
+let products = [];
+let modalProductId = null;
+
+async function loadProducts() {
+  document.getElementById('productsList').innerHTML = '<p class="products-loading">Caricamento…</p>';
+  const { data: rows, error } = await sb
+    .from('skincare_products')
+    .select('id, name, brand, category, notes, quantity, in_routine, is_finished, finished_at, repurchase, always_alert, attivo')
+    .order('category').order('brand');
+  if (error) { document.getElementById('productsList').innerHTML = '<p class="products-loading">Errore caricamento 😢</p>'; return; }
+  products = rows;
+  renderProducts();
+}
+
+function renderProducts() {
+  const list = document.getElementById('productsList');
+  list.innerHTML = '';
+  const grouped = {};
+  products.forEach(p => { const cat = p.category || 'altro'; if (!grouped[cat]) grouped[cat] = []; grouped[cat].push(p); });
+  const order = [...CAT_ORDER, ...Object.keys(grouped).filter(k => !CAT_ORDER.includes(k))];
+  order.forEach(cat => {
+    if (!grouped[cat]) return;
+    const catHead = document.createElement('p');
+    catHead.className = 'cat-head';
+    catHead.textContent = CAT_LABELS[cat] || cat;
+    list.appendChild(catHead);
+    grouped[cat].forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'product-row' + (p.quantity === 0 ? ' esaurito' : '');
+      row.dataset.id = p.id;
+      const qty = p.quantity ?? 1;
+      const bellClass = p.always_alert ? 'btn-bell active' : 'btn-bell';
+      const actionBtn = p.in_routine
+        ? `<button class="${bellClass}" data-id="${p.id}" title="Avvisami sempre">🔔</button>
+           <div class="qty-badge ${qty === 0 ? 'zero' : ''}" id="qty-${p.id}">${qty}</div>
+           <button class="btn-finito" data-id="${p.id}" ${qty === 0 ? 'disabled' : ''}>Finito</button>`
+        : `<button class="btn-in-routine" data-id="${p.id}">Da aprire</button>`;
+      row.innerHTML = `
+        <div class="product-info">
+          <div class="product-name" style="${!p.in_routine ? 'opacity:.5' : ''}">${p.name}</div>
+          <div class="product-brand">${p.brand}${p.attivo ? ` · <span class="attivo-badge">${p.attivo}</span>` : ''}</div>
+        </div>
+        ${actionBtn}`;
+      if (p.in_routine) {
+        row.querySelector('.btn-finito').onclick = () => handleFinito(p.id);
+        row.querySelector('.btn-bell').onclick   = () => handleToggleBell(p.id);
+      } else {
+        row.querySelector('.btn-in-routine').onclick = () => handleEntratoInRoutine(p.id, row);
+      }
+      list.appendChild(row);
+    });
+  });
+}
+
+async function handleToggleBell(id) {
+  const p = products.find(x => x.id === id); if (!p) return;
+  const newVal = !p.always_alert;
+  const { error } = await sb.from('skincare_products').update({ always_alert: newVal }).eq('id', id);
+  if (error) return;
+  p.always_alert = newVal;
+  const btn = document.querySelector(`.btn-bell[data-id="${id}"]`);
+  if (btn) btn.classList.toggle('active', newVal);
+}
+
+async function handleEntratoInRoutine(id, row) {
+  const btn = row.querySelector('.btn-in-routine');
+  btn.disabled = true; btn.textContent = '…';
+  const { error } = await sb.from('skincare_products').update({ in_routine: true }).eq('id', id);
+  if (error) { btn.disabled = false; btn.textContent = 'Da aprire'; return; }
+  const p = products.find(x => x.id === id); if (p) p.in_routine = true;
+  renderProducts();
+}
+
+async function loadDaComprare() {
+  document.getElementById('daComprareList').innerHTML = '<p class="products-loading">Caricamento…</p>';
+  const { data: rows, error } = await sb.from('skincare_products')
+    .select('id, name, brand, category, notes, quantity, in_routine, is_finished, finished_at, repurchase, always_alert, attivo')
+    .eq('repurchase', true).order('category');
+  if (error) { document.getElementById('daComprareList').innerHTML = '<p class="products-loading">Errore 😢</p>'; return; }
+  renderDaComprare(rows);
+}
+
+function renderDaComprare(rows) {
+  const list = document.getElementById('daComprareList');
+  list.innerHTML = '';
+  if (!rows.length) { list.innerHTML = '<p class="da-comprare-empty">Nessun prodotto da ricomprare ✦</p>'; return; }
+  const grouped = {};
+  rows.forEach(p => { if (!grouped[p.category]) grouped[p.category] = []; grouped[p.category].push(p); });
+  const order = [...CAT_ORDER, ...Object.keys(grouped).filter(k => !CAT_ORDER.includes(k))];
+  order.forEach(cat => {
+    if (!grouped[cat]) return;
+    const catHead = document.createElement('p'); catHead.className = 'cat-head'; catHead.textContent = CAT_LABELS[cat] || cat;
+    list.appendChild(catHead);
+    grouped[cat].forEach(p => {
+      const row = document.createElement('div'); row.className = 'product-row'; row.dataset.id = p.id;
+      row.innerHTML = `<div class="product-info"><div class="product-name">${p.name}</div><div class="product-brand">${p.brand}</div></div><button class="btn-comprato" data-id="${p.id}">Comprato ✓</button>`;
+      row.querySelector('.btn-comprato').onclick = () => handleComprato(p.id, row);
+      list.appendChild(row);
+    });
+  });
+}
+
+const MEMO_KEY = 'stefania-skin-memo';
+function getMemos() { try { return JSON.parse(localStorage.getItem(MEMO_KEY) || '[]'); } catch { return []; } }
+function saveMemos(arr) { localStorage.setItem(MEMO_KEY, JSON.stringify(arr)); }
+function renderMemos() {
+  const container = document.getElementById('memoList');
+  const memos = getMemos(); container.innerHTML = '';
+  memos.forEach((text, i) => {
+    const row = document.createElement('div'); row.className = 'memo-row';
+    row.innerHTML = `<span class="memo-text">${text}</span><button class="btn-comprato" data-i="${i}">Comprato ✓</button>`;
+    row.querySelector('.btn-comprato').onclick = () => {
+      row.style.transition = 'opacity .3s'; row.style.opacity = '0';
+      setTimeout(() => { const u = getMemos(); u.splice(i, 1); saveMemos(u); renderMemos(); }, 300);
+    };
+    container.appendChild(row);
+  });
+}
+document.getElementById('memoAdd').onclick = () => {
+  const input = document.getElementById('memoInput');
+  const val = input.value.trim(); if (!val) return;
+  const memos = getMemos(); memos.unshift(val); saveMemos(memos);
+  input.value = ''; renderMemos();
+};
+document.getElementById('memoInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('memoAdd').click(); });
+renderMemos();
+
+async function handleComprato(id, row) {
+  const btn = row.querySelector('.btn-comprato'); btn.disabled = true; btn.textContent = '…';
+  const { error } = await sb.from('skincare_products').update({ repurchase: false, is_finished: false, quantity: 1 }).eq('id', id);
+  if (error) { btn.disabled = false; btn.textContent = 'Comprato ✓'; return; }
+  const p = products.find(x => x.id === id);
+  if (p) { p.repurchase = false; p.is_finished = false; p.quantity = 1; }
+  row.style.transition = 'opacity .3s'; row.style.opacity = '0';
+  setTimeout(() => row.remove(), 300);
+}
+
+async function handleFinito(id) {
+  const p = products.find(x => x.id === id); if (!p || p.quantity <= 0) return;
+  const newQty = p.quantity - 1;
+  const btn = document.querySelector(`.btn-finito[data-id="${id}"]`); if (btn) btn.disabled = true;
+  let shouldBuy = false;
+  if (newQty === 0 && p.in_routine) {
+    if (p.always_alert) { shouldBuy = true; }
+    else if (p.attivo) { shouldBuy = !products.some(x => x.id !== p.id && x.attivo === p.attivo && x.category === p.category && x.in_routine && x.quantity > 0); }
+    else { shouldBuy = !products.some(x => x.id !== p.id && x.category === p.category && x.in_routine && x.quantity > 0); }
+  }
+  const updateObj = { quantity: newQty };
+  if (newQty === 0) { updateObj.is_finished = true; updateObj.finished_at = new Date().toISOString(); }
+  const { error } = await sb.from('skincare_products').update(updateObj).eq('id', id);
+  if (error) { if (btn) btn.disabled = false; return; }
+  p.quantity = newQty;
+  const badge = document.getElementById(`qty-${id}`);
+  if (badge) { badge.textContent = newQty; badge.className = 'qty-badge' + (newQty === 0 ? ' zero' : ''); }
+  const row = document.querySelector(`.product-row[data-id="${id}"]`);
+  if (row) row.classList.toggle('esaurito', newQty === 0);
+  if (btn) btn.disabled = newQty === 0;
+  if (shouldBuy) showModal(p);
+}
+
+function showModal(p) {
+  modalProductId = p.id;
+  const label = p.attivo ? p.attivo.charAt(0).toUpperCase() + p.attivo.slice(1) : CAT_LABELS_PLURAL[p.category] || p.category;
+  document.getElementById('modalProduct').textContent = label;
+  document.getElementById('modalSubline').textContent = p.attivo ? 'in ' + (CAT_LABELS_PLURAL[p.category] || p.category) : 'attivi in routine';
+  document.getElementById('modalOverlay').classList.add('show');
+}
+document.getElementById('modalClose').onclick = () => document.getElementById('modalOverlay').classList.remove('show');
+document.getElementById('modalRepurchase').onclick = async () => {
+  if (!modalProductId) return;
+  await sb.from('skincare_products').update({ repurchase: true }).eq('id', modalProductId);
+  const p = products.find(x => x.id === modalProductId); if (p) p.repurchase = true;
+  document.getElementById('modalOverlay').classList.remove('show');
+};
+document.getElementById('modalOverlay').onclick = (e) => {
+  if (e.target === document.getElementById('modalOverlay')) document.getElementById('modalOverlay').classList.remove('show');
+};
+
+document.getElementById('refreshProducts').onclick = loadProducts;
+document.getElementById('refreshDaComprare').onclick = loadDaComprare;
+
+// ── Reset armadietto ──
+const ORIGINAL_PRODUCTS = [
+  {brand:'Medik8',           name:'Super C Ferulic 30ml',              category:'siero',          notes:'vitamina C / ferulic acid · mattino',              quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:'vitamina c'},
+  {brand:'SkinCeuticals',    name:'P-Tiox',                            category:'siero',          notes:'peptide · mattino e sera',                         quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:'peptide'},
+  {brand:'The Ordinary',     name:'Hyaluronic Acid 2% + B5',           category:'siero',          notes:'idratante / acido ialuronico · mattino',            quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:'acido ialuronico'},
+  {brand:'Medik8',           name:'Crystal Retinal 6',                 category:'siero',          notes:'retinal · ogni sera su pelle asciutta',            quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:'retinoide'},
+  {brand:'Neutrogena',       name:'Hydro Boost SPF 50',                category:'solare',         notes:'SPF 50 · ultimo step mattino obbligatorio',        quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:null},
+  {brand:'The Inkey List',   name:'Caffeine Eye Serum',                category:'contorno_occhi', notes:'caffeina · occhiaie · mattino',                    quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:'caffeina'},
+  {brand:'Medik8',           name:'Retinol Eye TR',                    category:'contorno_occhi', notes:'retinoide specifico occhi · sera · solo osso orbitale', quantity:1, in_routine:true, is_finished:false, repurchase:false, attivo:'retinoide'},
+  {brand:'Farmacia / Geske', name:'Gel conduttore per microcorrente',  category:'device',         notes:'gel per GESKE 6-in-1 · mai device a secco',        quantity:1, in_routine:true,  is_finished:false, repurchase:false, attivo:null},
+];
+
+let resetStep = 0; let resetTimer = null;
+const resetBtn = document.getElementById('resetArmadietto');
+resetBtn.onclick = async () => {
+  if (resetStep === 0) {
+    resetStep = 1; resetBtn.textContent = '⚠️ Sei sicura? Clicca di nuovo per confermare';
+    resetBtn.classList.add('confirm');
+    resetTimer = setTimeout(() => { resetStep = 0; resetBtn.textContent = 'Reset armadietto ai dati originali'; resetBtn.classList.remove('confirm'); }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetStep = 0; resetBtn.disabled = true; resetBtn.textContent = 'Reset in corso…'; resetBtn.classList.remove('confirm');
+  const { error: delErr } = await sb.from('skincare_products').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+  if (delErr) { resetBtn.disabled = false; resetBtn.textContent = 'Errore 😢'; return; }
+  const { error: insErr } = await sb.from('skincare_products').insert(ORIGINAL_PRODUCTS);
+  if (insErr) { resetBtn.disabled = false; resetBtn.textContent = 'Errore inserimento 😢'; return; }
+  resetBtn.disabled = false; resetBtn.textContent = 'Reset armadietto ai dati originali';
+  await loadProducts();
+};
+
+// ── Modal aggiungi ──
+const addOverlay = document.getElementById('addModalOverlay');
+document.getElementById('addProductBtn').onclick = () => { document.getElementById('addProductForm').reset(); document.getElementById('fAttivo').checked = true; document.getElementById('fQuantity').value = 1; addOverlay.classList.add('show'); };
+document.getElementById('addModalClose').onclick = () => addOverlay.classList.remove('show');
+addOverlay.onclick = e => { if (e.target === addOverlay) addOverlay.classList.remove('show'); };
+document.getElementById('addProductForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('addSubmitBtn'); btn.disabled = true; btn.textContent = 'Salvataggio…';
+  const payload = {
+    brand:      document.getElementById('fBrand').value.trim(),
+    name:       document.getElementById('fName').value.trim(),
+    category:   document.getElementById('fCategory').value,
+    quantity:   parseInt(document.getElementById('fQuantity').value) || 1,
+    notes:      document.getElementById('fNotes').value.trim() || null,
+    attivo:     document.getElementById('fAttivo2').value.trim().toLowerCase() || null,
+    in_routine: document.getElementById('fAttivo').checked,
+  };
+  const { data: inserted, error } = await sb.from('skincare_products').insert(payload).select().single();
+  btn.disabled = false; btn.textContent = 'Aggiungi';
+  if (error) { alert('Errore salvataggio 😢'); return; }
+  products.push(inserted); renderProducts(); addOverlay.classList.remove('show');
+};
+
+// ── Device cards ──
+function renderDeviceCards() {
+  const container = document.getElementById('deviceCards'); if (!container) return;
+  container.innerHTML = '';
+  DEVICES.forEach(d => {
+    const card = document.createElement('div'); card.className = 'device-card';
+    const statusPillClass = d.status === 'pausa' ? 'pill pill-pausa' : d.status === 'da iniziare' ? 'pill pill-pausa' : 'pill pill-attivo';
+    card.innerHTML = `
+      <div class="device-card-header">
+        <p class="device-card-name">${d.shortName}</p>
+        <div class="device-pills">
+          <span class="pill pill-type">${d.type}</span>
+          <span class="${statusPillClass}">${d.status}</span>
+        </div>
+      </div>
+      <div class="device-card-row"><b>Quando:</b> ${d.scheduled}</div>
+      <div class="device-card-row"><b>Aree:</b> ${d.areas.join(', ')}</div>
+      <div class="device-card-row"><b>Evitare:</b> ${d.avoid.join(', ')}</div>
+      <div class="device-card-role">${d.role}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+renderDeviceCards();
+</script>
+</body>
+</html>
